@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Matcha Kafe</title><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#18213d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Matcha Kafe"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-192.png"><link rel="stylesheet" href="fonts.css">
+<style>html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#18213d}#hata{position:fixed;inset:0;display:grid;place-items:center;padding:30px;text-align:center;color:#fff6e2;font:600 17px/1.45 Figtree,sans-serif}</style></head><body>
+<script type="module">
+const AN='matcha-kafe-anahtar',tuz=Uint8Array.from('4b7cc2b0a728ddac0eede56c39d73599'.match(/../g),x=>parseInt(x,16)),norm=s=>s.normalize('NFC').trim().toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/\s+/g,' ');
+const hata=m=>{document.body.insertAdjacentHTML('beforeend','<div id="hata">'+m+'</div>')};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const bin=fetch('oyun.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});bin.catch(()=>{});
+const coz=async raw=>{const b=await bin,k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),d=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));return JSON.parse(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('gzip'))).text())};
+const turet=async s=>new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:tuz,iterations:1500000},await crypto.subtle.importKey('raw',new TextEncoder().encode(norm(s)),'PBKDF2',false,['deriveBits']),256));
+const calis=async o=>{const st=document.createElement('style');st.textContent=o.css;document.head.append(st);document.body.insertAdjacentHTML('beforeend',o.body);for(const k of['sim','pul','ses']){const s=document.createElement('script');s.textContent=o[k];document.body.append(s)}
+ const u=t=>URL.createObjectURL(new Blob([t],{type:'text/javascript'})),T=new URL('three.module.min.js',location.href).href;await import(u(o.scene.replace("'./three.module.min.js'","'"+T+"'")));await import(u(o.ui));for(let i=0;i<400&&!window.GAME;i++)await new Promise(r=>setTimeout(r,25))};
+let o=null;try{const k=localStorage.getItem(AN);if(k)o=await coz(Uint8Array.from(atob(k),x=>x.charCodeAt(0)))}catch{}
+try{if(o)await calis(o);else{await bin;const{kapi}=await import('./kapi.js'),r=await kapi(async s=>{const k=await turet(s);let o;try{o=await coz(k)}catch{return null}try{localStorage.setItem(AN,btoa(String.fromCharCode(...k)))}catch{}return o});await calis(r.v);r.kapat()}document.querySelector('meta[name=theme-color]').content='#5f9fa8'}catch(e){console.error(e);hata('Kafe açılamadı. İnterneti kontrol edip bir daha dene.')}
+</script></body></html>
