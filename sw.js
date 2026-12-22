@@ -1,4 +1,4 @@
-const V='matcha-kafe-67b85f9ef1',L=["./","oyun.bin","kapi.js","three.module.min.js","fonts.css","manifest.webmanifest","ikon-192.png","ikon-512.png"];
+const V='matcha-kafe-49bcc907c3',L=["./","oyun.bin","kapi.js","three.module.min.js","fonts.css","manifest.webmanifest","ikon-192.png","ikon-512.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(L.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('matcha-kafe-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.open(V).then(async c=>(await c.match(e.request.mode==='navigate'?'./':e.request,{ignoreSearch:true}))||fetch(e.request).then(r=>{if(r.ok&&r.status===200)c.put(e.request.mode==='navigate'?'./':e.request,r.clone());return r})))});

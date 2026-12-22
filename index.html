@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#18213d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Matcha Kafe"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-192.png"><link rel="stylesheet" href="fonts.css">
-<style>html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#18213d}#hata{position:fixed;inset:0;display:grid;place-items:center;padding:30px;text-align:center;color:#fff6e2;font:600 17px/1.45 Figtree,sans-serif}</style></head><body>
+<style>html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#18213d}html.ios{height:min(100lvh,calc(100% + env(safe-area-inset-top)))}#hata{position:fixed;inset:0;display:grid;place-items:center;padding:30px;text-align:center;color:#fff6e2;font:600 17px/1.45 Figtree,sans-serif}</style><script>if(navigator.standalone===true)document.documentElement.classList.add('ios')</script></head><body>
 <script type="module">
 const AN='matcha-kafe-anahtar',tuz=Uint8Array.from('4b7cc2b0a728ddac0eede56c39d73599'.match(/../g),x=>parseInt(x,16)),norm=s=>s.normalize('NFC').trim().toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/\s+/g,' ');
 const hata=m=>{document.body.insertAdjacentHTML('beforeend','<div id="hata">'+m+'</div>')};
